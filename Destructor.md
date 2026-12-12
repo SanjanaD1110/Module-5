@@ -21,9 +21,23 @@ The program defines a class `Demo` with:
    - Create an instance of the `Demo` class.
    - Delete the object using the `del` keyword.
 ## Program
-Add code Here
+```
+class Demo:
+    def __init__(self):
+        self.status = "Alive"
+        print("Status:", self.status)
 
+    def __del__(self):
+        print("Object is being destroyed")
+
+
+obj = Demo()
+del obj
+```
 ## 🧪 Output
-
+```
+Status: Alive
+Object is being destroyed
+```
 ## Result
-
+A Python program was successfully written and executed using a Demo class to demonstrate the __init__ constructor initializing status to "Alive" and the __del__ destructor triggering when the object is deleted via the del keyword.
