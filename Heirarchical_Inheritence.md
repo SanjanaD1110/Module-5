@@ -31,6 +31,81 @@ To write a Python program that uses **Hierarchical Inheritance** to input and di
 5. Display collected information using class methods.
 
 ## Program
-Add code here
-## Sample Output
+```
+class Details:
+    def __init__(self):
+        self.name = input("Enter Name: ")
+        self.age = int(input("Enter Age: "))
 
+    def getName(self):
+        return self.name
+
+    def getAge(self):
+        return self.age
+
+
+class Employee(Details):
+    def __init__(self):
+        super().__init__()
+        self.employee_id = input("Enter Employee ID: ")
+        self.department = input("Enter Department: ")
+
+    def getEmployeeDetails(self):
+        print("\n--- Employee Details ---")
+        print("Name:", self.getName())
+        print("Age:", self.getAge())
+        print("Employee ID:", self.employee_id)
+        print("Department:", self.department)
+
+
+class Patient(Details):
+    def __init__(self):
+        super().__init__()
+        self.patient_id = input("Enter Patient ID: ")
+        self.disease = input("Enter Disease: ")
+
+    def getPatientDetails(self):
+        print("\n--- Patient Details ---")
+        print("Name:", self.getName())
+        print("Age:", self.getAge())
+        print("Patient ID:", self.patient_id)
+        print("Disease:", self.disease)
+
+
+print("Enter Employee Details:")
+emp = Employee()
+
+print("\nEnter Patient Details:")
+pat = Patient()
+
+emp.getEmployeeDetails()
+pat.getPatientDetails()
+```
+## Sample Output
+```
+Enter Employee Details:
+Enter Name: Rahul
+Enter Age: 30
+Enter Employee ID: EMP101
+Enter Department: Engineering
+
+Enter Patient Details:
+Enter Name: Meera
+Enter Age: 25
+Enter Patient ID: PAT202
+Enter Disease: Fever
+
+--- Employee Details ---
+Name: Rahul
+Age: 30
+Employee ID: EMP101
+Department: Engineering
+
+--- Patient Details ---
+Name: Meera
+Age: 25
+Patient ID: PAT202
+Disease: Fever
+```
+## Result
+A Python program was successfully written and executed to demonstrate Hierarchical Inheritance, where both Employee and Patient inherit common attributes (name, age) and methods (getName(), getAge()) from the base class Details while adding and displaying their own specific details.
